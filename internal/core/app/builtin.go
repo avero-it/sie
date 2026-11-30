@@ -10,6 +10,7 @@ import (
 	"unicode"
 
 	"github.com/avero-it/sie/internal/core/app/commands"
+	"github.com/avero-it/sie/internal/core/domain/buffer"
 	"github.com/avero-it/sie/internal/core/domain/editor"
 )
 
@@ -365,7 +366,7 @@ func (e *Editor) cmdPaste([]string) error {
 // lines copied with one cursor). It reports false when the text has another
 // number of lines, in which case the whole text goes to every cursor.
 func splitForCursors(text string, n int) ([]string, bool) {
-	lines := strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
+	lines := strings.Split(buffer.ToLF(text), "\n")
 	if len(lines) == n {
 		return lines, true
 	}

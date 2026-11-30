@@ -1,6 +1,9 @@
 package buffer
 
-import "bytes"
+import (
+	"bytes"
+	"strings"
+)
 
 // LineEnding is the line terminator style of a document.
 type LineEnding uint8
@@ -24,6 +27,14 @@ func (e LineEnding) Bytes() []byte {
 	}
 	return []byte("\n")
 }
+
+// ToLF converts CRLF and lone CR line breaks to LF.
+func ToLF(s string) string {
+	return toLF.Replace(s)
+}
+
+// toLF lists "\r\n" first: comparisons are done in argument order.
+var toLF = strings.NewReplacer("\r\n", "\n", "\r", "\n")
 
 // DetectLineEnding returns the majority line ending in data, or def when data
 // has no line breaks or LF and CRLF are tied.

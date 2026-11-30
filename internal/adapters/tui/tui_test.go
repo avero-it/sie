@@ -227,8 +227,27 @@ func TestLoopHandlesPasteAsOneEvent(t *testing.T) {
 		l.handle(ev)
 	}
 	l.handle(tcell.NewEventPaste(false))
-	if len(svc.keys) != 0 || len(svc.pastes) != 1 || svc.pastes[0] != "a\n\tb" {
+	if len(svc.keys) != 0 || len(svc.pastes) != 1 || svc.pastes[0] != "a\r\tb" {
 		t.Errorf("keys %v pastes %q", svc.keys, svc.pastes)
+	}
+}
+
+func TestLoopPasteKeepsCRLFAsOneLineBreak(t *testing.T) {
+	s := newSim(t, 20, 5)
+	svc := &fakeService{}
+	l := &loop{screen: s, svc: svc, theme: DefaultTheme()}
+	l.handle(tcell.NewEventPaste(true))
+	for _, ev := range []*tcell.EventKey{
+		tcell.NewEventKey(tcell.KeyRune, 'a', 0),
+		tcell.NewEventKey(tcell.KeyEnter, 0, 0),
+		tcell.NewEventKey(tcell.KeyLF, 0, tcell.ModCtrl),
+		tcell.NewEventKey(tcell.KeyRune, 'b', 0),
+	} {
+		l.handle(ev)
+	}
+	l.handle(tcell.NewEventPaste(false))
+	if len(svc.pastes) != 1 || svc.pastes[0] != "a\r\nb" {
+		t.Errorf("pastes %q", svc.pastes)
 	}
 }
 

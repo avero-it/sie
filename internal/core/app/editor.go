@@ -217,7 +217,7 @@ func (e *Editor) HandlePaste(text string) {
 	}
 	switch e.focus {
 	case focusPrompt:
-		line, _, _ := strings.Cut(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
+		line, _, _ := strings.Cut(buffer.ToLF(text), "\n")
 		e.prompt.input.Insert(line)
 		e.promptChanged()
 	case focusEditor:

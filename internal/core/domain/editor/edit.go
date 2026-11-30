@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/avero-it/sie/internal/core/domain/buffer"
 	"github.com/avero-it/sie/internal/core/domain/history"
 	"github.com/rivo/uniseg"
 )
@@ -22,9 +23,10 @@ const (
 	keyIndent    = "indent"
 )
 
-// Insert replaces each selection with text. Line breaks in text are
-// normalized to the document's line ending. Typing single graphemes
-// coalesces into one undo step; pastes and newlines are their own step.
+// Insert replaces each selection with text. Line breaks in text (LF, CRLF
+// or lone CR) are normalized to the document's line ending. Typing single
+// graphemes coalesces into one undo step; pastes and newlines are their own
+// step.
 func (d *Document) Insert(text string) error {
 	return d.forEachCursor(func() error { return d.insert(text) })
 }
@@ -385,7 +387,7 @@ func (d *Document) selectedLines() (first, last int) {
 }
 
 func (d *Document) normalizeEOL(text string) string {
-	text = strings.ReplaceAll(text, "\r\n", "\n")
+	text = buffer.ToLF(text)
 	if eol := string(d.eol.Bytes()); eol != "\n" {
 		text = strings.ReplaceAll(text, "\n", eol)
 	}

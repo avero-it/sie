@@ -175,11 +175,15 @@ func (l *loop) handle(ev tcell.Event) {
 }
 
 // collectPaste accumulates the key events of a bracketed paste as text.
+// CR and LF are kept as they were sent (tcell reports CR as KeyEnter and LF
+// as KeyLF), so a CRLF pair stays one line break; the core normalizes them.
 func (l *loop) collectPaste(ev *tcell.EventKey) {
 	switch ev.Key() {
 	case tcell.KeyRune:
 		l.paste.WriteRune(ev.Rune())
-	case tcell.KeyEnter, tcell.KeyLF:
+	case tcell.KeyEnter:
+		l.paste.WriteByte('\r')
+	case tcell.KeyLF:
 		l.paste.WriteByte('\n')
 	case tcell.KeyTab:
 		l.paste.WriteByte('\t')

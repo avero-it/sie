@@ -74,6 +74,27 @@ func TestInsertNormalizesLineEndings(t *testing.T) {
 	}
 }
 
+func TestInsertNormalizesLoneCR(t *testing.T) {
+	d := NewDocument([]byte("a\nb"), Options{DefaultEOL: buffer.LF})
+	d.SetSelection(Cursor(1))
+	if err := d.Insert("x\ry\r\nz"); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := d.Text(), "ax\ny\nz\nb"; got != want {
+		t.Errorf("got %q, want %q", got, want)
+	}
+}
+
+func TestPasteCRLFIntoNewDocumentStaysLF(t *testing.T) {
+	d := NewDocument(nil, Options{DefaultEOL: buffer.LF})
+	if err := d.Insert("a\r\nb\r\n"); err != nil {
+		t.Fatal(err)
+	}
+	if d.LineEnding() != buffer.LF || d.Text() != "a\nb\n" {
+		t.Errorf("eol %v text %q", d.LineEnding(), d.Text())
+	}
+}
+
 func TestTypingCoalescesIntoOneUndo(t *testing.T) {
 	d := doc(t, "|")
 	for _, s := range []string{"h", "i", " ", "y", "o"} {
