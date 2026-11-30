@@ -103,6 +103,12 @@ func DefaultBindings() []Binding {
 		{c('t'), "edit.validate"},
 		{c('u'), "selection.toggleColumnMode"},
 		{c('/'), "edit.toggleComment"},
+		// Cmd alternatives, after the Ctrl keys so the hints stay Ctrl+X/C/V.
+		// They reach sie only from kitty-protocol terminals that do not keep
+		// Cmd+C for themselves (Ghostty: keybind = performable:super+c=...).
+		{ports.Super('x'), "edit.cut"},
+		{ports.Super('c'), "edit.copy"},
+		{ports.Super('v'), "edit.paste"},
 		{ports.CtrlAlt('p'), "ui.prompt"},
 		{ports.CtrlAlt('m'), "ui.menu"},
 	}

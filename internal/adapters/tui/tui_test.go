@@ -47,6 +47,7 @@ func TestNormalizeKey(t *testing.T) {
 		{"Ctrl+Home", in{tcell.KeyHome, 0, tcell.ModCtrl}, ports.KeyEvent{Key: ports.KeyHome, Mod: ports.ModCtrl}, true},
 		{"Cmd+Shift+Left (kitty Super)", in{tcell.KeyLeft, 0, tcell.ModMeta | tcell.ModShift},
 			ports.KeyEvent{Key: ports.KeyLeft, Mod: ports.ModSuper | ports.ModShift}, true},
+		{"Cmd+C (kitty Super)", in{tcell.KeyRune, 'c', tcell.ModMeta}, ports.Super('c'), true},
 		{"Alt+Up", in{tcell.KeyUp, 0, tcell.ModAlt}, ports.KeyEvent{Key: ports.KeyUp, Mod: ports.ModAlt}, true},
 		{"Option+Left in Terminal.app is ESC b", in{tcell.KeyRune, 'b', tcell.ModAlt}, runeKey('b', ports.ModAlt), true},
 		{"AltGr rune keeps Ctrl+Alt", in{tcell.KeyRune, '@', tcell.ModCtrl | tcell.ModAlt}, runeKey('@', ports.ModCtrl|ports.ModAlt), true},

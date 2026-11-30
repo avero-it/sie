@@ -95,7 +95,7 @@ Whichever way you run a command, its name and shortcut appear in the prompt line
 | Ctrl+S | Save | Ctrl+G | Go to line |
 | Ctrl+Q | Quit | Ctrl+D | Duplicate line |
 | Ctrl+Z / Ctrl+Y | Undo / Redo | Ctrl+K | Delete line |
-| Ctrl+X / C / V | Cut / Copy / Paste | Ctrl+L | Select line |
+| Ctrl+X / C / V (also Cmd) | Cut / Copy / Paste | Ctrl+L | Select line |
 | Ctrl+A | Select all | Ctrl+/ | Toggle comment |
 | **Ctrl+Alt+P** | Command prompt | **Ctrl+Alt+M** | Menus |
 | Esc | Back to the editor | | |
@@ -245,6 +245,9 @@ large_file_size: 32MB   # larger files stay on disk and are read as needed
 - **Alt+click** and **Alt+drag** need the terminal to pass Alt with mouse clicks. On macOS enable *Use Option as Meta key* (see above); some Linux desktops use Alt+click to move windows, so change that shortcut in the desktop settings if Alt+click does nothing in sie.
 - **Windows:** `Ctrl+Alt` is AltGr on many keyboard layouts. If an `AltGr` combination types a character, sie inserts that character, unless that exact combination is bound to a command.
 - **Clipboard:** copy goes to the system clipboard through the terminal (OSC 52, which also works over SSH) and through the native clipboard: Win32 on Windows, `pbcopy` on macOS, and `wl-copy`, `xclip` or `xsel` on Linux. Pasting from other applications works through the native clipboard or through your terminal's own paste.
+  - **Over SSH** the remote machine usually has no native clipboard, so copying relies on OSC 52 alone: your terminal must allow it (Ghostty and Ghostty-based terminals such as cmux: `clipboard-write = allow`; iTerm2: *Settings → General → Selection → Applications in terminal may access clipboard*; tmux: `set -g set-clipboard on`). Terminal.app does not support OSC 52.
+  - **Cmd+C / Cmd+X / Cmd+V** work like Ctrl+C / X / V when the terminal passes Cmd to programs (kitty keyboard protocol: Ghostty, kitty, WezTerm). Most terminals keep Cmd+C for their own copy; in Ghostty, `keybind = performable:super+c=copy_to_clipboard` keeps it only while the terminal itself has a selection, so otherwise it reaches sie. Leave Cmd+V to the terminal: its paste arrives in sie as one paste.
+  - **Selecting with the terminal** instead of sie: sie uses the mouse, so hold **Shift** while dragging (Option in iTerm2) to make a terminal selection, then copy it with the terminal's Cmd+C.
 
 ## License
 

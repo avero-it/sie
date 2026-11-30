@@ -267,7 +267,7 @@ Lets an agent (Claude Code) work on the live buffer, unsaved changes included. I
 | Ctrl+S | Save | Ctrl+G | Go to line |
 | Ctrl+Q | Quit | Ctrl+D | Duplicate line |
 | Ctrl+Z / Ctrl+Y | Undo / Redo | Ctrl+K | Delete line |
-| Ctrl+X / C / V | Cut / Copy / Paste | Ctrl+L | Select line |
+| Ctrl+X / C / V (also Cmd+X / C / V) | Cut / Copy / Paste | Ctrl+L | Select line |
 | Ctrl+/ | Toggle comment (also Ctrl+P M) | | |
 | Ctrl+A | Select all | Ctrl+R | Replace… (interactive) |
 | **Ctrl+Alt+P** | Focus prompt | **Ctrl+Alt+M** | Open menus (also: mouse click) |
@@ -336,6 +336,7 @@ Lets an agent (Claude Code) work on the live buffer, unsaved changes included. I
 - Never bind Ctrl+M (Enter), Ctrl+I (Tab) or Ctrl+[ (Esc). Avoid Ctrl+H (Backspace on some terminals), Ctrl+J (LF) and Ctrl+Shift combinations.
 - Raw mode disables XON/XOFF, so Ctrl+S and Ctrl+Q are usable.
 - Free Ctrl keys for future commands: **B** (it is the tmux prefix, so avoid it). Ctrl+P is the chord prefix.
+- Cmd+X/C/V are bound to Cut/Copy/Paste after the Ctrl keys (so hints stay Ctrl). They only arrive from kitty-protocol terminals that don't consume Cmd+C themselves (Ghostty/cmux: `keybind = performable:super+c=copy_to_clipboard`). Over SSH copy is OSC52 only; the terminal must allow it (`clipboard-write = allow`). See the README Clipboard notes.
 - Alt+B and Alt+F are taken by word moves (readline/macOS Terminal). Plain Alt+letter otherwise does nothing.
 
 ### Large files

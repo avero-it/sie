@@ -67,6 +67,9 @@ func CtrlAlt(r rune) KeyEvent {
 	return KeyEvent{Key: KeyRune, Rune: unicode.ToLower(r), Mod: ModCtrl | ModAlt}
 }
 
+// Super returns the Cmd+r (Super+r) key event.
+func Super(r rune) KeyEvent { return KeyEvent{Key: KeyRune, Rune: unicode.ToLower(r), Mod: ModSuper} }
+
 // String formats the key for display, e.g. "Ctrl+S", "Ctrl+Alt+P", "Shift+Left".
 func (k KeyEvent) String() string {
 	var b strings.Builder

@@ -22,6 +22,19 @@ func TestDefaultIsValid(t *testing.T) {
 	}
 }
 
+// TestCmdClipboardKeys: Cmd+X/C/V are alternatives; the hints stay Ctrl.
+func TestCmdClipboardKeys(t *testing.T) {
+	km := Default()
+	for r, id := range map[rune]string{'x': "edit.cut", 'c': "edit.copy", 'v': "edit.paste"} {
+		if got, ok := km.Command(ports.Super(r)); !ok || got != id {
+			t.Errorf("Cmd+%c = %q, %v, want %q", r, got, ok, id)
+		}
+		if got, want := km.Shortcut(id), ports.Ctrl(r).String(); got != want {
+			t.Errorf("%s shortcut = %q, want %q", id, got, want)
+		}
+	}
+}
+
 // TestDefaultAvoidsUnsafeKeys enforces the terminal key rules from CLAUDE.md.
 func TestDefaultAvoidsUnsafeKeys(t *testing.T) {
 	for _, b := range DefaultBindings() {

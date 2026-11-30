@@ -494,7 +494,7 @@ sudo apk add --allow-untrusted ./sie_&lt;version&gt;_linux_amd64.apk</pre></div>
           <tr><td><kbd>Ctrl+W</kbd></td><td>Close file</td></tr>
           <tr><td><kbd>Ctrl+Q</kbd></td><td>Quit</td></tr>
           <tr><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd></td><td>Undo / Redo</td></tr>
-          <tr><td><kbd>Ctrl+X</kbd> <kbd>C</kbd> <kbd>V</kbd></td><td>Cut / Copy / Paste</td></tr>
+          <tr><td><kbd>Ctrl+X</kbd> <kbd>C</kbd> <kbd>V</kbd> (also <kbd>Cmd</kbd>)</td><td>Cut / Copy / Paste</td></tr>
           <tr><td><kbd>Ctrl+A</kbd></td><td>Select all</td></tr>
           <tr><td><kbd>Ctrl+T</kbd></td><td>Validate (JSON, YAML, TOML, XML)</td></tr>
         </table>
@@ -544,7 +544,7 @@ large_file_size: 32MB   # larger files stay on disk and are read as needed</pre>
     <ul class="sub">
       <li><strong>macOS:</strong> <kbd>Ctrl+Alt</kbd> and <kbd>Alt+click</kbd> need Option to act as Meta (Terminal.app: <em>Use Option as Meta key</em>; iTerm2: Left Option key = <em>Esc+</em>).</li>
       <li><strong>Windows:</strong> <kbd>Ctrl+Alt</kbd> is AltGr on many layouts; sie types the character unless that exact combination is bound.</li>
-      <li><strong>Clipboard:</strong> copy goes through the terminal (OSC 52, also over SSH) and the native clipboard.</li>
+      <li><strong>Clipboard:</strong> copy goes through the terminal (OSC 52, also over SSH) and the native clipboard. Over SSH the terminal must allow OSC 52 (Ghostty, cmux: <code>clipboard-write = allow</code>). Cmd+C/X/V work like Ctrl when the terminal passes Cmd on (Ghostty: <code>keybind = performable:super+c=copy_to_clipboard</code>).</li>
     </ul>
   </div>
 </section>
