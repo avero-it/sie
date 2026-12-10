@@ -24,12 +24,16 @@ A small, modeless terminal text editor written in Go. It ships as a single stati
 brew install --cask avero-it/tap/sie
 ```
 
+Update: `brew upgrade --cask sie`.
+
 **Scoop** (Windows):
 
 ```powershell
 scoop bucket add avero-it https://github.com/avero-it/scoop-bucket
 scoop install sie
 ```
+
+Update: `scoop update sie`.
 
 **Debian, Ubuntu** (apt repository, updated with every release; amd64 and arm64):
 
@@ -39,7 +43,13 @@ echo "deb [signed-by=/usr/share/keyrings/sie.gpg] https://avero-it.github.io/sie
 sudo apt update && sudo apt install sie
 ```
 
-After that, `sudo apt upgrade` keeps sie current.
+To update, run:
+
+```sh
+sudo apt update && sudo apt install --only-upgrade sie
+```
+
+(`sudo apt update && sudo apt upgrade` also works and upgrades everything else too.)
 
 **Other Linux packages:** download the package for your system from the [releases page](https://github.com/avero-it/sie/releases), then:
 
@@ -49,7 +59,9 @@ sudo dnf install ./sie_<version>_linux_amd64.rpm             # Fedora, RHEL
 sudo apk add --allow-untrusted ./sie_<version>_linux_amd64.apk # Alpine
 ```
 
-**Manually:** download the archive for your platform from the [releases page](https://github.com/avero-it/sie/releases), unpack it and put `sie` (`sie.exe` on Windows) somewhere on your `PATH`. Each release lists SHA-256 checksums in `checksums.txt`.
+To update, download the new package and run the same command again.
+
+**Manually:** download the archive for your platform from the [releases page](https://github.com/avero-it/sie/releases), unpack it and put `sie` (`sie.exe` on Windows) somewhere on your `PATH`. Each release lists SHA-256 checksums in `checksums.txt`. To update, download the new archive and replace the old `sie` binary.
 
 On macOS, a binary downloaded with a browser is quarantined (the Homebrew cask takes care of this for you). Allow it once with:
 
@@ -62,6 +74,8 @@ With Go installed:
 ```sh
 go install github.com/avero-it/sie/cmd/sie@latest
 ```
+
+Run the same command again to update.
 
 Or build it yourself. The `-X` flags record the version and build time that `sie version` shows:
 

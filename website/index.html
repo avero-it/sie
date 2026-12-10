@@ -440,12 +440,14 @@ sie v0.9.0
       <div class="card">
         <h3>Homebrew <small>macOS, Linux</small></h3>
         <div class="codebox"><pre class="code">brew install --cask avero-it/tap/sie</pre></div>
+        <p class="sub" style="margin:8px 0 0">Update: <code>brew upgrade --cask sie</code></p>
       </div>
 
       <div class="card">
         <h3>Scoop <small>Windows</small></h3>
         <div class="codebox"><pre class="code">scoop bucket add avero-it https://github.com/avero-it/scoop-bucket
 scoop install sie</pre></div>
+        <p class="sub" style="margin:8px 0 0">Update: <code>scoop update sie</code></p>
       </div>
 
       <div class="card">
@@ -453,7 +455,8 @@ scoop install sie</pre></div>
         <div class="codebox"><pre class="code">sudo curl -fsSL https://avero-it.github.io/sie/sie.gpg -o /usr/share/keyrings/sie.gpg
 echo "deb [signed-by=/usr/share/keyrings/sie.gpg] https://avero-it.github.io/sie stable main" | sudo tee /etc/apt/sources.list.d/sie.list
 sudo apt update &amp;&amp; sudo apt install sie</pre></div>
-        <p class="sub" style="margin:8px 0 0">The repository is signed and updated with every release; after that, <code>sudo apt upgrade</code> keeps sie current.</p>
+        <p class="sub" style="margin:8px 0 0">The repository is signed and updated with every release. To update:</p>
+        <div class="codebox"><pre class="code">sudo apt update &amp;&amp; sudo apt install --only-upgrade sie</pre></div>
       </div>
 
       <div class="card">
@@ -462,17 +465,20 @@ sudo apt update &amp;&amp; sudo apt install sie</pre></div>
         <div class="codebox"><pre class="code">sudo apt install ./sie_&lt;version&gt;_linux_amd64.deb
 sudo dnf install ./sie_&lt;version&gt;_linux_amd64.rpm
 sudo apk add --allow-untrusted ./sie_&lt;version&gt;_linux_amd64.apk</pre></div>
+        <p class="sub" style="margin:8px 0 0">To update, download the new package and run the same command again.</p>
       </div>
 
       <div class="card">
         <h3>Go <small>Go installed</small></h3>
         <div class="codebox"><pre class="code">go install github.com/avero-it/sie/cmd/sie@latest</pre></div>
+        <p class="sub" style="margin:8px 0 0">Run the same command again to update.</p>
       </div>
 
       <div class="card">
         <h3>Binaries</h3>
         <p class="sub" style="margin:0">Pick the archive for your platform on the <a href="https://github.com/avero-it/sie/releases/latest">releases page</a>, unpack it and put <code>sie</code> (<code>sie.exe</code> on Windows) on your <code>PATH</code>. SHA-256 sums are in <code>checksums.txt</code>. On macOS, allow a browser-downloaded binary once:</p>
         <div class="codebox"><pre class="code">xattr -d com.apple.quarantine ./sie</pre></div>
+        <p class="sub" style="margin:8px 0 0">To update, download the new archive and replace the old binary.</p>
       </div>
 
     </div>
